@@ -1,0 +1,33 @@
+.searchbar-container {
+  display: flex;
+  width: 100%;
+  height: auto;
+  flex-wrap: nowrap;
+  gap: 10px; /* Statt margin-right am Input */
+}
+
+input[type="text"] {
+  flex: 1; /* nimmt den verfügbaren Platz ein */
+  padding: 10px 20px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 20px;
+  min-width: 0; /* wichtig bei flexbox, verhindert Überlauf */
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #508AB5;
+  color: white;
+  border: solid 2px black;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  flex-shrink: 0;
+  white-space: nowrap; /* verhindert Zeilenumbruch im Button */
+}
+
+button:hover {
+  background-color: #40688D;
+}

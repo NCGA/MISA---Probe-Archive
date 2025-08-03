@@ -1,0 +1,49 @@
+.main-testsystem-container {
+  display: flex;
+  flex: 1 1 auto;
+  height: 100%;
+  width: 100vw; /* oder 100vh, wenn Suchleiste im left-column */
+  min-height: 0; /* wichtig für overflow in Flexbox */
+}
+
+.left-column {
+  width: 50%;
+  display: flex;
+  gap: 3%;
+  flex-direction: column;
+  border-right: 1px solid #ccc;
+  padding: 0 1rem;
+  min-height: 0; /* wichtig für korrektes Scrollen */
+}
+
+.right-column {
+  width: 50%;
+  overflow: auto;
+  padding: 0 1rem;
+  min-height: 0;
+}
+
+.TestsystemOverview-Header{
+  display: flex;
+  flex-direction: row;
+  padding-top: 1.5%;
+}
+
+app-misa-searchbar-testsystem {
+  flex: 1;
+  min-width: 0;
+}
+
+button{
+  background-color: #5a5c60;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 10px 10px;
+  margin-left: 10px;
+}
+button:hover {
+  background-color: #434548; /* etwas dunkler beim Hover */
+}

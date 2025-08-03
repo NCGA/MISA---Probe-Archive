@@ -1,0 +1,17 @@
+<nav role="navigation">
+    <div id="menuToggle" (click)="toggleMenu()">
+      <div class="nav-icon">
+        <span [class.open]="menuOpen"></span>
+        <span [class.open]="menuOpen"></span>
+        <span [class.open]="menuOpen"></span>
+      </div>
+    </div>
+  
+    <ul id="menu" [class.active]="menuOpen"> 
+      <li><a [routerLink]="['/']" (click)="toggleMenu()">Home</a></li>
+      <li><a [routerLink]="['/misa-testsystem']" (click)="toggleMenu()">Testsysteme</a></li>
+      <li><a>Kompetenzen | SLP</a></li>
+      <li><a>Datenpflege</a></li>
+    </ul>
+  </nav>
+  

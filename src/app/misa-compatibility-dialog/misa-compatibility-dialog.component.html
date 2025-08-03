@@ -1,0 +1,59 @@
+  <!-- Tabelle mit gefilterten Testsystemen -->
+  <div *ngIf="modus === 'sondeToSystem'">
+  <h2>Kompatibilität</h2>
+
+  <!-- Filter -->
+  <div class="dialog-search">
+    <input type="text" placeholder="Hersteller suchen" [(ngModel)]="filterHersteller" />
+    <input type="text" placeholder="Modell suchen" [(ngModel)]="filterModell" />
+  </div>
+
+  <mat-accordion>
+  <mat-expansion-panel *ngFor="let system of gefilterteTestsysteme()" (opened)="ladeVersionen(system.id)">
+    
+    <mat-expansion-panel-header>
+      <mat-panel-title>
+        {{ system.manufacturer }} - {{ system.model }}
+      </mat-panel-title>
+      <mat-panel-description>
+        Typ: {{ system.type }}
+      </mat-panel-description>
+    </mat-expansion-panel-header>
+
+    <!-- System-Checkbox -->
+    <div class="system-checkbox">
+      <mat-checkbox
+        [disabled]="hasCheckedVersion(system)"
+        [checked]="choosedSystemIds.includes(system.id)"
+        (change)="onSystemCheckboxChange($event, system)">
+        Gesamtes System auswählen
+      </mat-checkbox>
+    </div>
+
+    <!-- Versionen, falls vorhanden -->
+    <div *ngIf="system.versionen?.length > 0">
+      <div *ngFor="let version of system.versionen" class="version-box">
+        <span>{{ version.version }}</span>
+        <mat-checkbox
+          [checked]="choosedVersionIds.includes(version.id)"
+          (change)="onCheckboxChange($event, version, system)">
+        </mat-checkbox>
+      </div>
+    </div>
+
+    <!-- Hinweis, falls keine Versionen vorhanden -->
+    <div *ngIf="!system.versionen?.length">
+      <em>Keine Versionen vorhanden.</em>
+    </div>
+
+  </mat-expansion-panel>
+</mat-accordion>
+
+<!-- Footer -->
+
+    <div class="dialog-footer">
+        <button class="compatibility-cancel" mat-button (click)="abbrechen()">Abbrechen</button>
+        <button class="compatibility-confirm" mat-raised-button color="primary" (click)="speichern()">Speichern</button>
+    </div>
+</div>
+

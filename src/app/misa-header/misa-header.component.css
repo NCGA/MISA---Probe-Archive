@@ -1,0 +1,42 @@
+header {
+  background-color: #508AB5; /* Firmenfarbe */
+  color: white;
+  padding: 0 ; /* Oben und unten kein Abstand, links/rechts 5% */
+  padding-right: 3%;
+  display: flex; 
+  justify-content: space-between; /* Verteilung der Elemente */
+  align-items: center; /* Vertikale Zentrierung der Inhalte */
+  font-size: 2vw; /* Dynamische Schriftgröße */
+  border-radius: 4px;
+  height: 10vh; /* Höhe des Headers - dynamisch */
+}
+
+.header-container{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding-left: 1.5%;
+}
+
+.logo img {
+  max-height: 8.5vh;
+  width: auto;  /* Breite bleibt automatisch */
+  height: auto;
+  object-fit: contain; /* Bildinhalt wird skaliert, um Container zu füllen */
+  background-color: white;
+  border-radius: 4px;
+  display: block; /*Element nimmt die volle Breite des Containers an*/
+}
+
+.header-text {
+  text-align: left;
+  margin-left: 10px;
+  padding: 0 3%;
+  white-space: nowrap;
+}
+
+.header-text h1 {
+  margin:0;
+  line-height: 1;
+  font-size: 2.5vw; /* Dynamische Schriftgröße */
+}

@@ -1,0 +1,32 @@
+<div class="table-wrapper">
+    <table tabindex="0">
+        <thead>
+            <tr>
+                <th>ArtikelKurzbezeichnung</th>
+                <th>Modell</th>
+                <th>Hersteller</th>
+                <th>Typ</th>
+                <th>Connector</th>
+                <th>TestSystem</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let product of filteredProducts; let i = index"
+                [class.selected]="i === selectedRowIndex" 
+                (click)="mode === 'editor' ? openProductForm(product.ID) : openProductDetail(product.ID)"
+                [attr.tabindex]="0" 
+                (keydown)="onRowKeydown($event)"
+                #rowRef>
+                <td>{{ product.name }}</td>
+                <td>{{ product.model }}</td>
+                <td>{{ product.manufacturer }}</td>
+                <td>{{ product.type}}</td>
+                <td> {{ product.connector}}</td>
+                <td> {{product.testsystem}}</td>
+            </tr>
+        </tbody>
+    </table>        
+</div>
+
+
+<!--attr.tabindex -> von Suchleiste auf Tabelle mit Tab springen-->

@@ -1,0 +1,540 @@
+.product-container{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    margin: 0 auto; /*für die Ausrichtung der inneren Komponente*/
+}
+
+.button-container{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+button{
+  background-color: #508AB5;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 10px 10px;
+  margin-left: 10px;
+}
+
+.general-product{
+  display: flex;
+  flex-direction: column;
+}
+
+.pdr-container{
+  display: flex;
+  flex-direction: row;
+}
+
+.product-detail-container { /* Für Produktinfo und image */
+  display: flex;
+  background-color: #4d4d4d20; /*80 zum Schluss für Transparenz = 50%*/
+  border-radius: 4px;
+  align-items: center;
+  padding: 3% 3%;
+  gap: 2%;
+}
+
+.additional-info-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch;
+  margin-top: 1%;
+  background-color: #A1B1BD80;
+  border-radius: 4px;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column; /*Anordnung der Elemente untereinander*/
+  flex: 1;
+  font-size: 1vw;
+}
+
+.product-info .label {
+  font-weight: bold;
+}
+
+.product-info .text {
+  margin-bottom: 5px;
+}
+
+.info-item {
+  display: grid; /* Flexbox für die Label-Wert-Paare */
+  grid-template-columns: 50% 1fr; /* Erste Spalte für Label, zweite Spalte für Text */
+  margin-bottom: 2%;
+}
+
+.product-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 400px;
+  width: 100%;
+}
+
+.product-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+@media (max-width: 1300px) {
+  .product-loandevice-infos{
+      flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .product-detail-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .product-image {
+    justify-content: center;
+    max-width: 80%;
+  }
+
+  .product-image img {
+    width: 100%;
+  }
+
+  .product-loandevice-infos{
+    flex-direction: column;
+  }
+
+  .product-stock, .product-alternatives {
+    flex: 1 1 100%;
+  }
+
+  .product-stock th, .product-stock td,
+  .product-alternatives-info th, .product-alternatives-info td {
+    white-space: normal;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .product-image img {
+    width: 70%;
+  }
+
+  .product-stock th, .product-stock td,
+  .product-alternatives-info th, .product-alternatives-info td {
+    white-space: normal;
+    font-size: 10px;
+  }
+}
+
+.product-loandevice-container {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1%;
+  margin-right: 3%;
+  margin-bottom: 1%;
+  padding: 2%;
+  background-color: #508AB580;
+  border-radius: 4px;
+}
+
+.product-loandevice-infos{
+  display: flex;
+  flex-direction: row;
+  gap: 2%;
+}
+
+.product-loandevice .product-alternatives {
+    flex: 1 1 45%; /* max 45% Breite, aber flexibel */
+    min-width: 100px; /* Minimum-Breite, damit Tabellen nicht zu klein werden */
+    overflow-x: auto; /* scrollbar bei zu kleinem Platz */
+}
+
+/* Tabellen-Styling */
+.product-stock table,
+.product-alternatives-info table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.product-stock th, .product-stock td,
+.product-alternatives-info th, .product-alternatives-info td {
+  border: 1px solid #000;
+  padding: 8px;
+  text-align: left;
+  font-size: 0.75vw;
+}
+
+.product-repair{
+  margin-top: 1%;
+  margin-left: 2%;
+  margin-right: 1px;
+  margin-bottom: 1%;
+  padding: 2%;
+}
+
+.product-alternatives{
+  background-color: #ffffff60;
+}
+
+.product-alternatives-info{
+  align-items: center;
+  padding: 10px;
+  padding-top: 0;
+}
+
+.product-stock table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.product-stock th, .product-stock td {
+  border: 1px solid #000000;
+  padding: 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.product-stock th {
+  background-color: #f9f9f9;
+  font-weight: bold;
+}
+
+.product-stock tr {
+  background-color: #f9f9f9;
+}
+
+.product-alternatives-info table {
+  width: 100%;
+  border-collapse: collapse; /*Abstand zwischen den Zeilenlinien*/
+}
+
+.product-alternatives-info th, .product-alternatives-info td {
+  border: 1px solid #000000;
+  padding: 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.product-alternatives-info th {
+  background-color: #f9f9f9;
+  font-weight: bold;
+}
+
+.product-alternatives-info tr {
+  background-color: #f9f9f9;
+}
+
+h1 {
+  font-family: Calibri, sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.5rem); /* min 1.8rem, dynamisch, max 2.5rem */
+  margin-top: 10px;
+  margin-right: 2%;
+  margin-bottom: 10px;
+  border-bottom: none;
+}
+
+h2 {
+  font-family: Calibri, sans-serif;
+  font-size: 1.5vw; /* min 1.2rem, max 1.5rem */
+  margin-bottom: 1%;
+  white-space: nowrap;
+}
+
+.product-repair h2 {
+  margin-bottom: 10px;
+}
+
+h3 {
+  font-family: Calibri, sans-serif;
+  font-size: 1.25vw; /* min 1.1rem, max 1.3rem */
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.product-alternatives h3 {
+  padding-left: 3%;
+  padding-right: 3%;
+}
+
+.form-group {
+  display: grid;
+  grid-template-columns: 150px 1fr; /* Label fix, Input flexibel */
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+
+.form-group label {
+  font-weight: bold;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 4px 8px;
+  font-size: 1.5vw;
+  text-align: right;
+}
+
+/*Register*/
+.register-layout {
+  display: flex;
+  flex-grow: 1;
+  overflow-y: hidden;
+  height: 100%;
+}
+
+/* Tabs links */
+.register-tabs {
+  display: flex;
+  flex-direction: column;
+  min-width: auto;
+  background-color: #f8f8f8;
+  border-radius: 4px;
+}
+
+.register-tabs button {
+  background: none;
+  border: none;
+  padding: 0.75rem;
+  text-align: left;
+  cursor: pointer;
+  border-left: 4px solid transparent;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 0.5rem;
+  margin-left: 0;
+  transition: all 0.2s ease;
+}
+
+.register-tabs button:hover {
+  background-color: #eee;
+}
+
+.register-tabs button.active {
+  border-left-color: #508AB5;
+  background-color: #e0ecf5;
+  color: #508AB5;
+}
+
+/* Inhaltsbereich rechts */
+.register-content {
+  flex-grow: 1;
+  padding-left: 0.5rem;
+  box-sizing: border-box;
+  overflow-y: auto ;
+  overflow-x: auto;
+  height: 100% ;
+  width: 100%;
+}
+
+/*CSS für Testsystem*/
+
+.testsystem-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #508AB5;
+  gap: 1rem; /* optionaler Abstand zwischen Titel und Buttons */
+  padding: 1%;
+}
+
+.edit-buttons {
+  display: flex;
+  gap: 0.5rem; /* Abstand zwischen den einzelnen Buttons */
+}
+
+.tests-container {
+  gap: 20px;
+}
+
+.test-card {
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-left: 5px solid #508AB5;
+  border-radius: 8px;
+  padding: 16px 20px;
+  width: 95%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.3s ease;
+  margin-bottom: 2.5%;
+}
+
+.test-card input{
+  text-align: right;
+  margin-right: 5%;
+}
+
+.test-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.test-card h3 {
+  margin: 0;
+  color: #333;
+}
+
+.test-card .version {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.test-card .ts-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 0;
+}
+
+.test-card .ts-row span:first-child {
+  font-weight: bold;
+  color: #000;
+}
+
+.test-card .ts-row span:last-child {
+  text-align: right;
+  margin-right: 5%;
+  color: #444;
+}
+
+/*CSS für Dokumente Section*/
+
+.section{
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-left: 5px solid #508AB5;
+  border-radius: 8px;
+  padding: 16px 20px;
+  width: 80%;
+  margin-bottom: 2.5%;
+}
+
+.section h3{
+  border-bottom: 2px solid #508AB5;
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+}
+
+.test-block h3{
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.test-block {
+  padding-bottom: 1%;
+}
+
+.Fehlerbeschreibung {
+  margin-left: 0;
+  font-size: 12px;
+  background: none;
+  color: grey;
+  border: none;
+  text-decoration: underline;
+  padding: 10px 5px;
+}
+
+label {
+  color: grey;
+  font-size: 14px;
+  padding: 1rem 0;
+  padding-top: 0.5rem;
+}
+
+textarea {
+  margin-right: 5%;
+}
+
+/* P-Tag bündig machen */
+.ts-row p {
+  margin: 0;
+  padding-right: 5%;
+  width: 100%;
+  text-align: right;
+  color: grey;
+  font-size: 14px;
+  padding-top: 0.5rem;
+  padding-bottom: 1rem ;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+thead {
+  background-color: #f5f5f5;
+}
+
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  font-weight: 600;
+  color: #333;
+}
+
+tbody tr:hover {
+  background-color: #f0f8ff;
+}
+
+tbody td {
+  vertical-align: top;
+}
+
+@media (max-width: 768px) {
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #fff;
+  }
+
+  td {
+    position: relative;
+    padding-left: 50%;
+  }
+
+  td::before {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 45%;
+    white-space: nowrap;
+    font-weight: bold;
+    color: #555;
+  }
+
+  td:nth-of-type(1)::before { content: "SLP Nummer"; }
+  td:nth-of-type(2)::before { content: "SLP Produktgruppe"; }
+  td:nth-of-type(3)::before { content: "SLP Bezeichnung"; }
+  td:nth-of-type(4)::before { content: "Status"; }
+  td:nth-of-type(5)::before { content: "Freigegeben"; }
+  td:nth-of-type(6)::before { content: "Wiederrufen"; }
+}

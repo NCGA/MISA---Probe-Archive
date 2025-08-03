@@ -1,0 +1,56 @@
+.newTSButtonCancel {
+  background-color:  #40688D;  /* Firmenfarbe */
+  color: white;
+  border: none;
+}
+
+.newTSButtonCancel:hover {
+  background-color: #508AB5;
+}
+
+.newTSButtonSubmit {
+  background-color: white;
+  color: #000000;
+  border: 1px solid #000000;
+}
+
+.newTSButtonSubmit:hover {
+  background-color: #508AB5;
+}
+
+.newTSButtonSubmit, .newTSButtonCancel {
+  font-size: 16px;       /* größere Schrift */
+  padding: 10px 20px;    /* mehr Innenabstand */
+  min-width: 100px;      /* Mindestbreite */
+  border-radius: 6px;    /* runde Ecken */
+  cursor: pointer;
+}
+
+.newTSForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.newTSForm label {
+  font-size: 1.1rem; /* etwas größerer Text */
+  font-weight: 500;
+  color: #333;
+}
+
+.newTSForm input {
+  font-size: 1rem;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.newTSForm {
+  width: 100%;
+  max-width: 600px; /* oder wie groß du's willst */
+  margin: 0 auto; /* zentriert */
+  margin-bottom: 1rem;
+  box-sizing: border-box;
+}
+

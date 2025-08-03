@@ -1,0 +1,10 @@
+<div class="app-container">
+  <header class="header">
+    <app-misa-header></app-misa-header>
+  </header>
+
+  <div class="content" [ngClass]="{'auth-route': isAuthRoute}">
+    <router-outlet></router-outlet>
+  </div> 
+  <app-misa-footer></app-misa-footer>
+</div>

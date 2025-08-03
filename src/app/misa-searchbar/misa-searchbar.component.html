@@ -1,0 +1,14 @@
+<div class="sidebar-content">
+  <div class="searchbar-container">
+    <input 
+      #searchInput
+      type="text" 
+      [(ngModel)]="searchQuery"   
+      (input)="onSearchChange()" 
+      (keydown)="onKeydown($event)" 
+      placeholder="Suche nach..." 
+    />
+    <button (click)="onSearchChange()">Suchen</button>
+  </div>
+</div>
+

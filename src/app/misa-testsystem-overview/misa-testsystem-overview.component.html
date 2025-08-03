@@ -1,0 +1,39 @@
+<table class="testsystem-container">
+  <thead>
+    <tr>
+      <th>Hersteller</th>
+      <th>Modell</th>
+      <th>Typ</th>
+      <th>Seriennummer</th>
+      <th>Zustand</th>
+      <th>Location</th>
+    </tr>
+  </thead>
+  <tbody>
+    <ng-container *ngFor="let ts of testsystem; let i = index">
+      <!-- Hauptzeile mit rowspan für Hersteller, Modell, Typ -->
+      <tr
+        tabindex="0"
+        [class.selected]="i === selectedRowIndex"
+        (click)="selectedRowIndex = i; onSelect(ts)">
+        <td [attr.rowspan]="ts.inhouseDetails?.length || 1">{{ ts.manufacturer }}</td>
+        <td [attr.rowspan]="ts.inhouseDetails?.length || 1">{{ ts.model }}</td>
+        <td [attr.rowspan]="ts.inhouseDetails?.length || 1">{{ ts.type }}</td>
+
+        <td *ngIf="ts.inhouseDetails?.length > 0">{{ ts.inhouseDetails[0].seriennummer }}</td>
+
+        <!-- Falls keine inhouseDetails vorhanden -->
+        <td colspan="3" *ngIf="!ts.inhouseDetails || ts.inhouseDetails.length === 0">—</td>
+      </tr>
+
+      <!-- Weitere Inhouse-Zeilen (ab Index 1) -->
+      <tr *ngFor="let inh of ts.inhouseDetails; let j = index" [hidden]="j === 0"
+          tabindex="0"
+          [class.selected]="i === selectedRowIndex"
+          (click)="selectedRowIndex = i; onSelect(ts)">
+        <td>{{ inh.seriennummer }}</td>
+
+      </tr>
+    </ng-container>
+  </tbody>
+</table>

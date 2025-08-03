@@ -1,0 +1,35 @@
+.content-viewer{
+    display: flex;
+    flex-direction: row;
+    height: 100%; 
+    width: 100vw;
+    box-sizing: border-box;
+    padding: 0 3%;
+    gap: 3%;
+}
+
+.sidebar-content {
+    display: flex;
+    flex-direction: column; /* Falls du später mehr als die Searchbar hast */
+    justify-content: center; /* Vertikal zentrieren */
+    flex-grow: 0 0 400px;
+    min-width: 300px;
+    max-width: 600px;
+    width: 100%;
+}
+
+.main-content {
+  display: flow-root; 
+  flex-direction: column; 
+  justify-content: flex-start; 
+  height: 100%; 
+  width: 100%;
+  overflow-y: hidden;
+}
+
+@media (max-width: 1700px) {
+  .sidebar-content{
+    width: 50%;
+  }
+}
+

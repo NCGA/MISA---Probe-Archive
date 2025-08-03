@@ -1,0 +1,44 @@
+.header {
+    font-family: Calibri, sans-serif;
+    width: 100%;
+    position: fixed; /* Fixiert den Header am oberen Rand */
+    top: 0;
+    z-index: 1000; /* Stellt sicher, dass der Header über dem Content liegt */
+}
+
+/* App-Container */
+
+.app-container {
+    display: flex; 
+    flex-direction: column;
+    width: 100%;
+    height: 100vh; /* Gesamte Höhe des Viewports */
+    box-sizing: border-box;
+    padding-top: 10vh; /* Platz für den Header freihalten */
+    padding-bottom: 10vh; /* Platz für den Footer freihalten */
+}
+
+/* Content-Bereich */
+.content {
+    display: flex;
+    flex: 1; /*Flexibilität bzw. equivalente Aufteilugn des Platzes unter flex definierten Elementen*/
+    overflow-y: hidden; /*fixiert Footer und Header und erzeugt nur eine Scrollbar für den Content*/
+    width: 100%;
+    height: 100%;
+    margin-top: 3vh;
+    margin-bottom: 3vh;
+ }
+
+.content.auth-route {
+  align-items: center;
+  justify-content: center;
+}
+
+/* Footer */
+app-misa-footer {
+    font-family: Calibri, sans-serif;
+    width: 100%;
+    position: fixed; /* Fixiert den Footer am unteren Rand */
+    bottom: 0;
+    z-index: 1000; /* Stellt sicher, dass der Footer über dem Content liegt */
+}

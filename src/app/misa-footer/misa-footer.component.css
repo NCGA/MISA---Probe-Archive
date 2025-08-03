@@ -1,0 +1,30 @@
+footer {
+    background-color: #333;
+    color: white;
+    padding: 0px 5%; /*Seitenabstand*/
+    border-radius: 4px;
+    height: 10vh; /* Höhe des Footers - dynamisch */
+    font-size: 2vh; /*Schriftgröße dynamisch*/
+    display: flex;
+    align-items: center;
+  }
+  
+  .footer-content {
+    display: flex; /* Flexbox aktivieren */
+    justify-content: space-between; /* Platz zwischen Links und Copyright */
+    align-items: center; /* Vertikale Zentrierung des Inhalts innerhalb der footer-content */
+    width: 100%; /* Damit es die gesamte Breite des Footers nutzt */
+  }
+  
+  footer nav a {
+    color: white;
+    display: flex;
+    margin: 0 15px; /*Abstand zwischen Links*/
+    text-decoration: none;
+  }
+  
+  footer nav a:hover {
+    margin: 0px 15px;
+    text-decoration: underline;
+  }
+  

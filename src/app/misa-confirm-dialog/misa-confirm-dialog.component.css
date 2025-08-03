@@ -1,0 +1,22 @@
+:host {
+  display: block;
+  padding: 20px;
+  background-color: #f5f5f5; /* z.B. heller Hintergrund */
+  font-family: Arial, sans-serif;
+  border-radius: 4px;
+}
+
+mat-dialog-content {
+  font-size: 16px;
+  color: #333;
+}
+
+mat-dialog-actions {
+  padding-top: 15px;
+  text-align: right;
+}
+
+button {
+  min-width: 100px;
+  color: white;
+}

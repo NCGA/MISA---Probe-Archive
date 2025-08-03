@@ -1,0 +1,16 @@
+<div class="main-testsystem-container">
+  <!-- Linke Seite: Suche + Tabelle in EINEM Container -->
+  <div class="left-column">
+    <div class="TestsystemOverview-Header">
+      <app-misa-searchbar-testsystem></app-misa-searchbar-testsystem>
+      <button type="button" (click)="newTestsystem()">➕ Neues Testystem</button>
+    </div>
+    <router-outlet></router-outlet>
+  </div>
+
+  <!-- Rechte Seite: Detailansicht -->
+  <div class="right-column">
+    <router-outlet name="detail"></router-outlet>
+  </div>
+</div>
+

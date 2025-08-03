@@ -1,0 +1,86 @@
+.login-wrapper {
+  display: block;
+  justify-content: center;
+  align-items: center;
+  height: 100%; /* nimmt den ganzen verfügbaren Platz im Content ein */
+  width: 100%;
+}
+
+form.form-signin {
+  width: 100%;
+  min-width: 300px;
+  max-width: 400px;
+  padding: 2rem;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 0 15px rgba(102, 142, 56, 0.3); /* leichter Schatten in grün */
+}
+
+.form-floating {
+  display: flex;
+  margin-bottom: 1rem;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Input-Felder mit grünem Rahmen beim Fokus */
+.form-floating input:focus {
+  border-color: #668E38;
+  box-shadow: 0 0 5px #668E38;
+  outline: none;
+}
+
+.form-floating input{
+    height: 30px;
+    font-size: 14px;
+}
+
+/* Labels in dunklem Grün */
+.form-floating label {
+  color: #4a6b27;
+  font-weight: 600;
+}
+
+/* Button mit deiner Farbe */
+button.btn-primary {
+  color: white;
+  background-color: #668E38;
+  border: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+  border-radius: 4px;
+  padding: 0.75rem 1.5rem; /* mehr Innenabstand oben/unten und links/rechts */
+  font-size: 1rem;       /* größere Schrift */
+  min-height: 40px;        /* Mindesthöhe für größere Klickfläche */
+  display: inline-block;
+  width: 100%;             /* Button nimmt volle Breite ein */
+  box-sizing: border-box;
+  margin-bottom: 3%;
+}
+
+
+button.btn-primary:hover {
+  background-color: #55772d; /* dunkleres Grün beim Hover */
+}
+
+/* Link-Button zum Umschalten */
+.btn-link {
+  cursor: pointer;
+  color: #668E38;
+  font-weight: 600;
+  transition: color 0.3s ease;
+  font-size: 0.75rem;         /* etwas größer */
+  padding: 0.5rem 1rem;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+  color: #55772d;
+}
+
+/* Fehlermeldung */
+.alert-danger {
+  background-color: #e6f0d8;
+  color: #668E38;
+  border: 1px solid #55772d;
+}

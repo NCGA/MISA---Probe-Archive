@@ -1,0 +1,307 @@
+<ng-container *ngIf="product; else loading">
+  <div class="product-container">
+    <div class="button-container">
+      <h1>{{ product.name }}</h1>
+      
+      <div *ngIf="canEdit">
+        <button *ngIf="activeTab === 'overview' && !isEditing" (click)="isEditing = true">
+        ✏️ Bearbeiten
+      </button>
+
+      <button *ngIf="activeTab === 'overview' && isEditing" (click)="cancelEdit()">
+        ❌ Abbrechen
+      </button>
+
+      <button *ngIf="activeTab === 'overview' && isEditing" (click)="saveChanges()">
+        ✔️ Speichern
+      </button>
+
+      <!--Kompatibilität-->
+      <button *ngIf="activeTab === 'testsystems'" (click)="openCompatibilityDialog()">
+        ➕ Kompatibilität
+      </button>
+      </div>
+    </div>
+      <div class="register-layout">
+  <!-- Seitliches Register -->
+        <div class="register-tabs">
+          <button (click)="activeTab = 'overview'" [class.active]="activeTab === 'overview'">Allgemein</button>
+          <button (click)="activeTab = 'testsystems'" [class.active]="activeTab === 'testsystems'">Testsystem</button>
+          <button (click)="activeTab = 'repair'" [class.active]="activeTab === 'repair'">SLP</button>
+          <button (click)="activeTab = 'specifications'" [class.active]="activeTab === 'specifications'">Spezifikationen</button>
+          <button (click)="activeTab = 'documents'" [class.active]="activeTab === 'documents'">Dokumente</button>
+        </div>
+
+        <!-- Tab-Inhalt -->
+        <div class="register-content">
+          <div *ngIf="activeTab === 'overview'">
+              <div class="product-detail-container">
+                <div class="product-info">
+                  <div class="info-item">
+                    <span class="label">Typ:</span>
+                    <ng-container *ngIf="!isEditing; else editType">{{ product.type }}</ng-container>
+                    <ng-template #editType>
+                      <input [(ngModel)]="product.type" aria-label="Typ" title="Typ" placeholder="Sondentyp" />
+                    </ng-template>
+                  </div>
+
+                  <div class="info-item">
+                    <span class="label">Marke:</span>
+                    <span class="value">{{ product.manufacturer }}</span>
+                  </div>
+
+                  <div class="info-item">
+                    <span class="label">Modell:</span>
+                    <span class="value">{{ product.model }}</span>
+                  </div>
+
+                  <div class="info-item">
+                    <span class="label">Biopsie:</span>
+                    <ng-container *ngIf="!isEditing; else editBiopsie">{{ product.biopsy }}</ng-container>
+                    <ng-template #editBiopsie>
+                      <input [(ngModel)]="product.biopsy" aria-label="Biopsie" title="Biopsie" placeholder="Biopsie eingeben" />
+                    </ng-template>
+                  </div>
+
+                  <div class="info-item">
+                    <span class="label">Connector:</span>
+                    <ng-container *ngIf="!isEditing; else editConnector">{{ product.connector }}</ng-container>
+                    <ng-template #editConnector>
+                      <input [(ngModel)]="product.connector" aria-label="Connector" title="Connector" placeholder="Connector eingeben" />
+                    </ng-template>
+                  </div>
+
+                  <div class="info-item">
+                    <span class="label">Testsystem:</span>
+                    <ng-container *ngIf="!isEditing; else editTestsystem">{{ product.testsystem }}</ng-container>
+                    <ng-template #editTestsystem>
+                      <input [(ngModel)]="product.testsystem" aria-label="Testsystem" title="Testsystem" placeholder="Testsystem eingeben" />
+                    </ng-template>
+                  </div>
+
+                  <div class="info-item">
+                    <span class="label">TC3:</span>
+                    <ng-container *ngIf="!isEditing; else editTC3">{{ product.TC3 }}</ng-container>
+                    <ng-template #editTC3>
+                      <input [(ngModel)]="product.TC3" aria-label="TC3" title="TC3" placeholder="TC3 eingeben" />
+                    </ng-template>
+                  </div>
+
+                  <div class="info-item">
+                    <span class="label">CAD Sensitivity:</span>
+                    <ng-container *ngIf="!isEditing; else editCADSensitivity">{{ product.CAD_sensitivity }}</ng-container>
+                    <ng-template #editCADSensitivity>
+                      <input [(ngModel)]="product.CAD_sensitivity" aria-label="CAD" title="CAD" placeholder="CAD eingeben" />
+                    </ng-template>
+                  </div>
+
+                  <div class="info-item">
+                    <span class="label">CAD Capacity:</span>
+                    <ng-container *ngIf="!isEditing; else editCADCapacitiy">{{ product.CAD_capacity }}</ng-container>
+                    <ng-template #editCADCapacitiy>
+                      <input [(ngModel)]="product.CAD_capacity" aria-label="CAD" title="CAD" placeholder="CAD eingeben" />
+                    </ng-template>
+                  </div>
+                </div>
+
+                <div class="product-image">
+                  <img src="assets/KonvexSonde.png" alt="Produktbild" />
+                </div>
+              </div>
+
+              <div class="additional-info-container">
+                <div class="product-repair">
+                  <h2>REPARATURKOMPETENZ</h2>
+                  <p *ngFor="let step of product.manufacturingSteps">{{ step.name }}</p>
+                </div>
+                <div class="product-loandevice-container">
+                  <h2>LEIHSONDEN</h2>
+                  <div class="product-loandevice-infos">
+                    <div class="product-stock">
+                      <h3>Bestand</h3>
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Location</th>
+                            <th>Anzahl</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let location of product.stock">
+                            <td>{{ location.key }}</td>
+                            <td>{{ location.value }}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>	
+                    <div class="product-alternatives">
+                      <h3>Alternativen + Bestand</h3>
+                      <div class="product-alternatives-info">
+                        <table>
+                          <thead>
+                            <tr>
+                              <th>Alternative</th>
+                              <th>Lager 11</th>
+                              <th>Lager 12</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let alternative of product.alternatives">
+                              <td>{{ alternative.alternative }}</td>
+                              <td>{{ alternative.value1 }}</td>
+                              <td>{{ alternative.value2 }}</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+          </div>
+            <div *ngIf="activeTab === 'testsystems' && testsystemeSonde?.length > 0">
+              <div *ngFor="let ts of testsystemeSonde" class="tests-container">
+                <h2>{{ ts.manufacturer }} - {{ ts.model }}</h2>
+
+                <div *ngFor="let version of ts.kompatibleVersionen" class="test-card">
+                  <div *ngFor="let unit of version.einheiten">
+                  
+                    <div class="testsystem-card-header">
+                      <h3>Version: {{ version.version }}</h3>
+
+                      <!-- Buttons Testsystem-->
+                      <div class="edit-buttons">
+                        <button *ngIf="!unit.isEditing" (click)="enableUnitEdit(unit)">✏️</button>
+                        <button *ngIf="unit.isEditing" (click)="cancelUnitEdit(unit)">❌</button>
+                        <button *ngIf="unit.isEditing" (click)="saveUnit(unit)">✔️</button>
+                      </div>
+                    </div>
+
+                    <div class="test-block">
+                      
+                      <div class="ts-row">
+                          <span>Ort:</span>
+                          <ng-container *ngIf="!unit.isEditing">
+                            <span>{{ unit.location }}</span>
+                          </ng-container>
+                          <ng-container *ngIf="unit.isEditing">
+                            <input [(ngModel)]="unit.location" placeholder="Ort" />
+                          </ng-container>
+                        </div>
+
+                        <div class="ts-row">
+                          <span>Zustand:</span>
+                          <ng-container *ngIf="!unit.isEditing">
+                            <span>{{ unit.zustand }}</span>
+                          </ng-container>
+                          <ng-container *ngIf="unit.isEditing">
+                            <input [(ngModel)]="unit.zustand" placeholder="Zustand" />
+                          </ng-container>
+                        </div>
+
+                        <div class="ts-row" *ngIf="unit.isEditing">
+                          <button class="Fehlerbeschreibung" (click)="unit.showDetails = !unit.showDetails">
+                           🛠️ {{ unit.showDetails ? ' Fehlerbeschreibung verbergen' : ' Fehlerbeschreibung hinzufügen' }}
+                          </button>
+                        </div>
+
+                        <!-- Fehlerbeschreibung anzeigen, wenn sie existiert oder wenn showDetails aktiv ist -->
+                        <div class="ts-row" *ngIf="unit.showDetails || (!unit.isEditing && unit.fehlerbeschreibung)">
+                          <label>Fehlerbeschreibung:</label>
+                          <ng-container *ngIf="unit.isEditing">
+                            <textarea [(ngModel)]="unit.fehlerbeschreibung" placeholder="Fehlerbeschreibung hier eingeben..."></textarea>
+                          </ng-container>
+                          <ng-container *ngIf="!unit.isEditing">
+                            <p>{{ unit.fehlerbeschreibung }}</p>
+                          </ng-container>
+                        </div>
+
+                        <div class="ts-row">
+                          <span>Seriennummer:</span>
+                          <ng-container *ngIf="!unit.isEditing">
+                            <span>{{ unit.seriennummer }}</span>
+                          </ng-container>
+                          <ng-container *ngIf="unit.isEditing">
+                            <input [(ngModel)]="unit.seriennummer" placeholder="Seriennummer" />
+                          </ng-container>
+                        </div>
+                    
+                    </div>
+                  
+                  </div>
+                  
+                      <div class="ts-row"><span>Doppler:</span><span>{{ version.doppler }}</span></div>
+                      <div class="ts-row">
+                        <span>Anschlüsse:</span>
+                        <span>
+                          <div *ngFor="let connector of version.connectors">
+                            {{ connector }}
+                          </div>
+                        </span>
+                      </div>
+                  
+                </div>
+              </div>
+            </div>
+          <div *ngIf="activeTab === 'repair'">
+            <h2>SLP</h2>
+              <table>
+                <thead>
+                  <tr>
+                    <th>SLP Nummer</th>
+                    <th>SLP Produktgruppe</th>
+                    <th>SLP Bezeichnung</th>
+                    <th>Status</th>
+                    <th>Freigegeben</th>
+                    <th>Datum Freigabe</th>
+                    <th>Wiederrufen</th>
+                    <th>Datum Wiederruf</th>
+                  </tr>
+                </thead>
+              </table>
+            <ul>
+              <li *ngFor="let step of product.manufacturingSteps">{{ step.name }}: {{ step.description }}</li>
+            </ul>
+          </div>
+          <div *ngIf="activeTab === 'specifications'">
+            <h2>Technische Spezifikationen</h2>
+          </div>
+          <div *ngIf="activeTab === 'documents'">
+            <!-- Arbeitsanweisungen -->
+            <div class="section">
+              <h3>Arbeitsanweisungen (Consense)</h3>
+              <ul>
+                <li *ngFor="let doc of product.documents">
+                  <a [href]="doc.link" target="_blank" rel="noopener">{{ doc.name }}</a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- A-Sondendatenbank-Link -->
+            <div class="section">
+              <h3>A-Sondendatenbank</h3>
+              <div class="info-item">
+                <span class="label">Link:</span>
+                <ng-container *ngIf="!isEditing; else editASD">
+                  <a [href]="product.ASondendatenbankLink" target="_blank" rel="noopener">Link öffnen</a>
+                </ng-container>
+                <ng-template #editASD>
+                  <input
+                    [(ngModel)]="product.ASondendatenbankLink"
+                    aria-label="A-Sondendatenbank Link"
+                    title="A-Sondendatenbank Link"
+                    placeholder="URL eingeben"
+                  />
+                </ng-template>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+  </div>
+</ng-container>
+
+<!-- Fallback falls kein Produkt vorhanden ist -->
+<ng-template #loading>
+  <p>Produkt nicht gefunden oder wird geladen...</p>
+</ng-template>

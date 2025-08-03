@@ -1,0 +1,15 @@
+<h2>Neues Testsystem</h2>
+<form #form="ngForm">
+<div Class="newTSForm">
+  <label for="modell">Modell:</label>
+  <input id="modell" name="modell" [(ngModel)]="modell" required />
+
+  <label for="hersteller">Hersteller:</label>
+  <input id="hersteller" name="hersteller" [(ngModel)]="hersteller" required />
+</div>
+
+<div class="TSbutton-container">
+  <button class="newTSButtonCancel" type="button" (click)="abbrechen()">Abbrechen</button>
+  <button class="newTSButtonSubmit" type="submit" (click)="speichern()" [disabled]="!modell || !hersteller">Speichern</button>
+</div>
+</form>

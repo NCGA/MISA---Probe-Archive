@@ -1,0 +1,188 @@
+<div *ngIf="testsystem; else noSelection" class="content">
+  <div class="Testdetails-Header">
+    <h3>
+      <span class="sr-only"></span>{{ testsystem.model }} – 
+      <span class="sr-only"></span>{{ testsystem.manufacturer }}
+    </h3>
+
+    <div class="button-container">
+      <button *ngIf="!istBearbeitenAktiv" (click)="bearbeiten()">✏️ Bearbeiten</button>
+      <button class="neueVersion" *ngIf="!istBearbeitenAktiv" (click)="neueVersion()">➕ Neue Version</button>
+      <ng-container *ngIf="istBearbeitenAktiv">
+        <button (click)="abbrechen()">❌ Abbrechen</button>
+        <button (click)="speichern()">✔️ Speichern</button>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- Versionsliste aus `versionen` -->
+  <div *ngFor="let version of testsystem.versionen; let vIndex = index" class="testsystem-card">
+    <div class="version-header">
+      <ng-container *ngIf="!istBearbeitenAktiv; else bearbeitenVersion">
+        <h4>Version:</h4><h4>{{ version.version || '–' }}</h4>
+      </ng-container>
+      <ng-template #bearbeitenVersion>
+          <h4>Version:</h4>
+          <input [(ngModel)]="version.version" placeholder="z. B. 1.2" />
+      </ng-template>
+    </div>
+    <div class="US-SystemGeneralInfo">
+      <div class="version-row">
+        <strong>Hardware:</strong>
+        <ng-container *ngIf="!istBearbeitenAktiv; else bearbeitenHardware">
+          <span>{{ version.hardware || '–' }}</span>
+        </ng-container>
+        <ng-template #bearbeitenHardware>
+          <input [(ngModel)]="version.hardware" placeholder="z. B. B" />
+        </ng-template>
+      </div>
+
+      <div class="version-row">
+        <strong>Software:</strong>
+        <ng-container *ngIf="!istBearbeitenAktiv; else bearbeitenSoftware">
+          <span>{{ version.software || '–' }}</span>
+        </ng-container>
+        <ng-template #bearbeitenSoftware>
+          <input [(ngModel)]="version.Software" placeholder="z. B. 1.02" />
+        </ng-template>
+      </div>
+
+      <div class="version-row">
+        <strong>Bildgebung:</strong>
+        <ng-container *ngIf="!istBearbeitenAktiv; else bearbeitenBildgebung">
+          <span>{{ version.bildgebung || '–' }}</span>
+        </ng-container>
+        <ng-template #bearbeitenBildgebung>
+          <input [(ngModel)]="version.bildgebung" placeholder="z. B. B-Mode" />
+        </ng-template>
+      </div>
+
+      <div class="version-row">
+        <strong>Doppler:</strong>
+        <ng-container *ngIf="!istBearbeitenAktiv; else bearbeitenDoppler">
+          <span>{{ version.doppler || '–' }}</span>
+        </ng-container>
+        <ng-template #bearbeitenDoppler>
+          <input [(ngModel)]="version.doppler" placeholder="z. B. PW" />
+        </ng-template>
+      </div>
+
+      <div class="version-row">
+        <strong>Artikelkurzbezeichnung:</strong>
+        <ng-container *ngIf="!istBearbeitenAktiv; else bearbeitenAKB">
+          <span>{{ version.artikelkurzbezeichnung || '–' }}</span>
+        </ng-container>
+        <ng-template #bearbeitenAKB>
+          <input [(ngModel)]="version.artikelkurzbezeichnung" placeholder="z. B. SYS-123" />
+        </ng-template>
+      </div>
+
+      <div class="version-section">
+        <strong>System-Anschlüsse</strong>
+        <div class="Anschluss-Content">
+        <!-- Liste der Anschlüsse -->
+        <ul *ngIf="version.connectors?.length > 0; else keineAnschluesse" class="AnschlussListe">
+          <li *ngFor="let connector of version.connectors; let i = index">
+            {{ connector }}
+            <!-- ✖-Button nur im Bearbeitungsmodus -->
+            <button *ngIf="istBearbeitenAktiv" (click)="removeConnector(version, i)">✖</button>
+          </li>
+        </ul>
+
+        <!-- Kein Anschluss vorhanden -->
+        <ng-template #keineAnschluesse>
+          <span>Keine Angaben</span>
+        </ng-template>
+
+        <!-- Eingabefeld für neuen Anschluss nur im Bearbeitungsmodus -->
+        <div *ngIf="istBearbeitenAktiv" class="anschluss-eingabe">
+          <input
+            type="text"
+            [(ngModel)]="newConnector"
+            placeholder="Neuer Anschluss"
+          />
+          <button (click)="addConnector(version, newConnector)">➕</button>
+        </div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- Inhouse-Geräte aus `inhouse` -->
+    <div>
+      <h5 (click)="toggleInhouse(vIndex)" class="klappbar-titel">
+        <span
+          class="klappbar-pfeil"
+          [class.offen]="version.showInhouse"
+        >
+          ▶
+        </span>
+        Verfügbare Testgeräte
+      </h5>
+      <div *ngIf="version.showInhouse" class="inhouse-block">
+        <ul *ngFor="let einheit of version.inhouse; let i = index">
+          <li class="ts-row">
+            <span><label [for]="'location-' + vIndex + '-' + i">Ort:</label></span>
+            <ng-container *ngIf="!istBearbeitenAktiv; else bearbeitenOrt">
+              <span>{{ einheit.location || '–' }}</span>
+            </ng-container>
+            <ng-template #bearbeitenOrt>
+              <input [id]="'location-' + vIndex + '-' + i" [(ngModel)]="einheit.location" placeholder="z. B. Lager 3" />
+            </ng-template>
+          </li>
+
+          <li class="ts-row">
+            <span><label [for]="'zustand-' + vIndex + '-' + i">Zustand:</label></span>
+            <ng-container *ngIf="!istBearbeitenAktiv; else bearbeitenZustand">
+              <span>{{ einheit.zustand || '–' }}</span>
+            </ng-container>
+            <ng-template #bearbeitenZustand>
+              <input [id]="'zustand-' + vIndex + '-' + i" [(ngModel)]="einheit.zustand" placeholder="z. B. funktionstüchtig" />
+            </ng-template>
+          </li>
+
+          <li class="ts-row">
+            <span><label [for]="'seriennummer-' + vIndex + '-' + i">Seriennummer:</label></span>
+            <ng-container *ngIf="!istBearbeitenAktiv; else bearbeitenSeriennummer">
+              <span>{{ einheit.seriennummer || '–' }}</span>
+            </ng-container>
+            <ng-template #bearbeitenSeriennummer>
+              <input [id]="'seriennummer-' + vIndex + '-' + i" [(ngModel)]="einheit.seriennummer" placeholder="z. B. SN12345" />
+            </ng-template>
+          </li>
+        </ul>
+        <hr />
+      </div>
+    </div>
+
+    <!-- TOGGLE: Kompatibilität -->
+    <div class="compatibility">
+      <h5 (click)="toggleKompat(vIndex)" class="klappbar-titel">
+        <span
+          class="klappbar-pfeil"
+          [class.offen]="version.showKompat"
+        >
+          ▶
+        </span>
+        Kompatibilität
+      </h5>
+      <div *ngIf="version.showKompat">
+        <p>
+          <ng-container *ngIf="version.compatibilityProductID?.length > 0; else keineKompatibilitaet">
+            <ul>
+              <li *ngFor="let id of version.compatibilityProductID">
+                {{ getSondenmodellNameById(id)[0] }}
+              </li>
+            </ul>
+          </ng-container>
+        </p>
+        <ng-template #keineKompatibilitaet>Keine Angaben</ng-template>
+      </div>
+    </div>
+    </div>
+  </div>
+
+<ng-template #noSelection>
+  <p>Kein Testsystem ausgewählt.</p>
+</ng-template>

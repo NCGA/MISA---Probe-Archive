@@ -1,0 +1,88 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import"css/components/am-components/_am-tabs.scss";
+
+html, body { height: 100vh; width: 100vw; margin:0}
+body { display: flex; flex-direction: column }
+    
+
+html, body { height: 100%; }
+body { margin: 0; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif }
+
+/*Mat-dialog-Changes*/
+
+.mat-mdc-dialog-surface {
+  border-radius: 4px !important;
+  padding: 1rem;
+}
+
+.mat-mdc-dialog-surface button {
+  margin-top: 2%;
+  margin-right: 3%;
+  background-color:  #40688D;
+  color: white;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.mat-mdc-dialog-surface button:hover {
+  background-color:#508AB5;
+}
+
+.mat-mdc-dialog-surface button:disabled{
+  background-color: #a0a0a0; /* z.B. grauer Hintergrund */
+  color: #666666;            /* dunkleres Grau für Text */
+  cursor: not-allowed;
+  opacity: 0.6;    
+}
+
+.mat-mdc-dialog-surface label{
+  margin-right: 0.25rem;
+}
+
+.mat-mdc-dialog-surface input{
+  margin-right: 0.5rem;
+  padding: 0.35rem 0;
+  font-size: 16px;
+}
+
+.mat-display-medium, .mat-typography .mat-display-medium, .mat-typography h2 {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+.mat-mdc-dialog-surface button {
+    margin-top: 3%;
+}
+
+.mat-expansion-panel:first-of-type {
+  border-top-left-radius: 2px !important;
+  border-top-right-radius: 2px !important;
+}
+
+.mat-expansion-panel:last-of-type {
+  border-bottom-left-radius: 2px !important;
+  border-bottom-right-radius: 2px !important;
+}
+
+.mat-expansion-panel {
+    border-radius: 0 !important;
+}
+
+.mat-typography h1{
+    font-size: 2.5rem;
+    border-bottom: #668E38 solid 1px;
+}
+
+:root {
+  --mdc-text-button-label-text-color: white; /* z.B. weiß */
+}
+
+:root {
+ --mdc-protected-button-label-text-color: black;
+}
+
+
+:mdc-checkbox {
+ --mdc-checkbox-selected-icon-color: #FF7600;
+}

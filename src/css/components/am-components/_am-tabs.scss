@@ -1,0 +1,7 @@
+/*Überschreibung von Angular-Material Tabs-Module*/
+
+mat-tab-group {
+    &.mat-tab-group.mat- primary .mat-ink-bar {
+      background-color: red;
+    }
+  }
